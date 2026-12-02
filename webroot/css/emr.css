@@ -61,31 +61,56 @@
 /* サイドバー */
 .emr-sidebar {
     width: 220px;
+    min-width: 220px;
     background-color: #263238;
     flex-shrink: 0;
+    box-sizing: border-box;
 }
 
 /* メニュー */
 .emr-menu {
     display: flex;
     flex-direction: column;
+    width: 100%;
     padding-top: 16px;
 }
 
 /* メニュー項目 */
 .emr-menu a {
     display: block;
+    width: 100%;
     padding: 14px 20px;
+    background-color: transparent;
     color: #ffffff;
     font-size: 15px;
+    font-weight: 600;
     text-decoration: none;
+    white-space: nowrap;
     border-left: 4px solid transparent;
+    box-sizing: border-box;
+    transition: background-color 0.15s ease;
 }
 
 /* マウスを乗せたとき */
 .emr-menu a:hover {
     background-color: #37474f;
     border-left-color: #29b6f6;
+    color: #ffffff;
+}
+
+/* 現在選択されているメニュー */
+.emr-menu a.active {
+    background-color: #1976a8;
+    border-left-color: #29b6f6;
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* 選択中のメニューにマウスを乗せたとき */
+.emr-menu a.active:hover {
+    background-color: #15658f;
+    border-left-color: #29b6f6;
+    color: #ffffff;
 }
 
 /* メインコンテンツ */
@@ -503,13 +528,6 @@
 /* =========================
    患者登録・編集フォーム
 ========================= */
-.patient-form {
-    padding: 24px;
-    background-color: #ffffff;
-    border: 1px solid #dfe5e8;
-    border-radius: 6px;
-}
-
 .patient-form form {
     margin-bottom: 0;
 }
@@ -605,7 +623,7 @@
     min-width: 0;
 }
 
-/* 住所・備考は2列分私用 */
+/* 住所・備考は2列分使用 */
 .form-group-wide {
     grid-column: 1 / -1;
 }
@@ -629,3 +647,448 @@
         max-width: 100%;
     }
 }
+
+/* =========================================
+   Phase4：受付管理画面
+========================================= */
+
+/* 受付管理画面全体 */
+.receptions-index,
+.receptions-history,
+.receptions-add {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   受付一覧・受付履歴
+========================================= */
+
+/* 受付日 */
+.receptions-index .reception-date {
+    margin-bottom: 16px;
+    color: #546e7a;
+    font-size: 14px;
+}
+
+/* 一覧上部の操作ボタン */
+.receptions-index > .form-actions,
+.receptions-history > .form-actions {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* テーブルを囲むエリア */
+.receptions-index .reception-list,
+.receptions-history .reception-list {
+    width: 100%;
+    overflow-x: auto;
+    background-color: #ffffff;
+    border: 1px solid #dfe5e8;
+    border-radius: 6px;
+}
+
+/* 受付テーブル */
+.receptions-index .reception-table,
+.receptions-history .reception-table {
+    width: 100%;
+    min-width: 900px;
+    margin-bottom: 0;
+    border-collapse: collapse;
+}
+
+/* テーブル見出し */
+.receptions-index .reception-table th,
+.receptions-history .reception-table th {
+    padding: 10px 12px;
+    background-color: #e7edf1;
+    border-bottom: 2px solid #cfd8dc;
+    color: #37474f;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+    text-align: left;
+    vertical-align: middle;
+}
+
+/* テーブル内のデータ */
+.receptions-index .reception-table td,
+.receptions-history .reception-table td {
+    padding: 10px 12px;
+    border-top: 1px solid #e5eaed;
+    color: #37474f;
+    font-size: 13px;
+    line-height: 1.5;
+    vertical-align: middle;
+}
+
+/* 偶数行の背景色を変更して視認性を向上 */
+.receptions-index .reception-table tbody tr:nth-child(even),
+.receptions-history .reception-table tbody tr:nth-child(even) {
+    background-color: #f7f9fb;
+}
+
+/* マウスを乗せた行を強調 */
+.receptions-index .reception-table tbody tr:hover,
+.receptions-history .reception-table tbody tr:hover {
+    background-color: #e8f2f8;
+}
+
+/* =========================================
+   受付画面：患者情報の視認性向上
+========================================= */
+
+/* 患者番号を強調 */
+.receptions-index .reception-table td:nth-child(2),
+.receptions-history .reception-table td:nth-child(3) {
+    color: #245b78;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* 患者氏名を強調 */
+.receptions-index .reception-table td:nth-child(3),
+.receptions-history .reception-table td:nth-child(4) {
+    color: #263238;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 受付日・受付時刻の数字の幅を統一 */
+.receptions-index .reception-table td:nth-child(1),
+.receptions-history .reception-table td:nth-child(1),
+.receptions-history .reception-table td:nth-child(2) {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* 生年月日の数字の幅を統一 */
+.receptions-index .reception-table td:nth-child(5) {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+/* =========================================
+   受付ステータス
+========================================= */
+
+/* ステータス共通 */
+.receptions-index .reception-status,
+.receptions-history .reception-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* 診察待ち・黄色 */
+.receptions-index .status-waiting,
+.receptions-history .status-waiting {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* 診察中：青色 */
+.receptions-index .status-in_progress,
+.receptions-history .status-in_progress {
+    background-color: #d9edf7;
+    color: #17618a;
+}
+
+/* 診察終了：緑色 */
+.receptions-index .status-completed,
+.receptions-history .status-completed {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+/* 受付取消：グレー */
+.receptions-index .status-cancelled,
+.receptions-history .status-cancelled {
+    background-color: #e9ecef;
+    color: #616b74;
+}
+
+/* =========================================
+   受付一覧の操作ボタン
+========================================= */
+
+/* 操作セル */
+.receptions-index .reception-table td:last-child {
+    min-width: 180px;
+    white-space: nowrap;
+}
+
+/* 診察開始・終了・取消ボタン */
+.receptions-index .reception-table .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 10px;
+    margin: 2px 4px 2px 0;
+    box-sizing: border-box;
+    font-size: 12px;
+    line-height: 1.2;
+    vertical-align: middle;
+}
+
+/* 受付取消ボタン */
+.receptions-index .reception-table .button-secondary {
+    background-color: #ffffff;
+    border-color: #90a4ae;
+    color: #546e7a;
+}
+
+/* =========================================
+   受付履歴：日付検索
+========================================= */
+
+/* 検索エリア */
+.receptions-history .reception-search {
+    margin-bottom: 20px;
+    padding: 18px 20px;
+    background-color: #ffffff;
+    border: 1px solid #dfe5e8;
+    border-radius: 6px;
+}
+
+/* 検索フォーム */
+.receptions-history .reception-search form {
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+/* 日付入力欄 */
+.receptions-history .reception-search .form-group {
+    width: 220px;
+    max-width: 100%;
+}
+
+/* ラベル */
+.receptions-history .reception-search label {
+    display: block;
+    margin-bottom: 6px;
+    color: #455a64;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 日付入力 */
+.receptions-history .reception-search input[type="date"] {
+    display: block;
+    width: 100%;
+    height: 40px;
+    padding: 6px 10px;
+    margin: 0;
+    border: 1px solid #cfd8dc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+/* 検索・クリアボタンの配置 */
+.receptions-history .reception-search .form-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+/* 日付入力欄とボタンの高さを統一 */
+.receptions-history .reception-search .form-actions .button,
+.receptions-history .reception-search .form-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 16px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* CakePHPのフォーム要素に設定されている余白を解除 */
+.receptions-history .reception-search .form-group,
+.receptions-history .reception-search .input {
+    margin-bottom: 0;
+}
+
+/* =========================================
+   新規受付画面
+========================================= */
+
+/* フォームの最大幅 */
+.receptions-add .patient-form {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* 受付情報の案内表示 */
+.receptions-add .reception-info {
+    padding: 12px 16px;
+    background-color: #f4f7f9;
+    border: 1px solid #e0e7eb;
+    border-radius: 4px;
+}
+
+/* 案内の見出し */
+.receptions-add .reception-info strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #455a64;
+    font-size: 14px;
+}
+
+/* 案内文 */
+.receptions-add .reception-info p {
+    margin: 0;
+    color: #607d8b;
+    font-size: 13px;
+}
+
+/* =========================================
+   ページネーション
+========================================= */
+
+/* ページネーション全体 */
+.receptions-index .paginator,
+.receptions-history .paginator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+/* リンク */
+.receptions-index .paginator a,
+.receptions-history .paginator a {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #cfd8dc;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #1976a8;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+/* マウスを乗せたとき */
+.receptions-index .paginator a:hover,
+.receptions-history .paginator a:hover {
+    background-color: #eef3f5;
+}
+
+/* =========================================
+   レスポンシブ対応
+========================================= */
+
+@media (max-width: 900px) {
+
+    /* 日付検索を縦並びにする */
+    .receptions-history .reception-search form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .receptions-history .reception-search .form-group {
+        width: 100%;
+    }
+
+    /* テーブルは横スクロールで表示 */
+    .receptions-index .reception-list,
+    .receptions-history .reception-list {
+        overflow-x: auto;
+    }
+
+    /* 操作ボタンの折り返し */
+    .receptions-index > .form-actions,
+    .receptions-history > .form-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* =========================================
+   Phase4：ページネーションの表示修正
+========================================= */
+
+/* ページネーションのリスト全体 */
+.receptions-index .paginator ul,
+.receptions-history .paginator ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ページネーションの各リスト項目 */
+.receptions-index .paginator li,
+.receptions-history .paginator li {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* リスト項目のマーカーを非表示にする */
+.receptions-index .paginator li::marker,
+.receptions-history .paginator li::marker {
+    content: "";
+}
+
+/* =========================================
+   Phase4：ページネーションの状態管理
+========================================= */
+
+/* 操作できないページネーションボタン */
+.receptions-index .paginator li.disabled a,
+.receptions-history .paginator li.disabled a,
+.receptions-index .paginator li.disabled span,
+.receptions-history .paginator li.disabled span {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #eceff1;
+    border: 1px solid #dfe5e8;
+    border-radius: 4px;
+    color: #90a4ae;
+    font-size: 13px;
+    cursor: not-allowed;
+    text-decoration: none;
+    pointer-events: none;
+}
+
+/* 選択されているページ */
+.receptions-index .paginator li.active a,
+.receptions-history .paginator li.active a,
+.receptions-index .paginator li.active span,
+.receptions-history .paginator li.active span {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #1976a8;
+    border: 1px solid #1976a8;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* 選択中のページにマウスを乗せた場合 */
+.receptions-index .paginator li.active a:hover,
+.receptions-history .paginator li.active a:hover {
+    background-color: #15658f;
+    color: #ffffff;
+}
+

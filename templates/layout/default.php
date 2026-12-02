@@ -37,6 +37,9 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <?php 
     // Authenticationプラグインからログイン中のユーザー情報を取得
     $identify = $this->getRequest()->getAttribute('identity');
+
+    // 現在アクセスしているコントローラーを取得
+    $currentController = $this->getRequest()->getParam('controller');
     ?>
     <header class="emr-header">
         <div class="emr-header-title">
@@ -58,10 +61,33 @@ $cakeDescription = 'CakePHP: the rapid development php framework';
     <div class="emr-layout">
         <aside class="emr-sidebar">
             <nav class="emr-menu">
-                <a href="<?= $this->Url->build('/') ?>">ホーム</a>
-                <a href="#">患者管理</a>
-                <a href="#">受付管理</a>
+                <!-- ホーム -->
+                <?= $this->Html->link(
+                    'ホーム',
+                    '/',
+                    [
+                        'class' => $currentController === 'Pages' ? 'active' : ''
+                    ]
+                ) ?>
+                <!-- 患者管理 -->
+                <?= $this->Html->link(
+                    '患者管理',
+                    ['controller' => 'Patients', 'action' => 'index'],
+                    [
+                        'class' => $currentController === 'Patients' ? 'active' : ''
+                    ]
+                ) ?>
+                <!-- 受付管理 -->
+                <?= $this->Html->link(
+                    '受付管理',
+                    ['controller' => 'Receptions', 'action' => 'index'],
+                    [
+                        'class' => $currentController === 'Receptions' ? 'active' : ''
+                    ]
+                ) ?>
+                <!-- 診察 -->
                 <a href="#">診察</a>
+                <!-- 予約管理 -->
                 <a href="#">予約管理</a>
             </nav>
         </aside>

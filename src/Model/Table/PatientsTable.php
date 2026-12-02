@@ -43,7 +43,13 @@ class PatientsTable extends Table
         $this->setDisplayField('name');
         $this->setPrimaryKey('id');
 
+        // 作成日時・更新日時の自動管理
         $this->addBehavior('Timestamp');
+
+        // 受付情報との関連付け（1対多）
+        $this->hasMany('Receptions', [
+            'foreignKey' => 'patient_id',
+        ]);
     }
 
     /**
